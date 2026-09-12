@@ -1,0 +1,7 @@
+seed=20260912
+basic: 10000 integer-oracle / analytic cases PASS
+hull/calipers: 3000 cases; dynamic: 25000 insertions / 300000 queries PASS
+triangulation: 1500 CW/CCW concave polygons, area/edges/coverage PASS
+half-plane: 10000 clipping-oracle cases + empty/point/segment PASS
+rotating sweep: 1500 exact projection-sort oracle cases PASS
+ALL PASS

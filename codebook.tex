@@ -1,0 +1,68 @@
+\documentclass[a4paper,9pt]{extarticle}
+\usepackage[margin=10mm,top=13mm,bottom=12mm,headheight=12pt,headsep=4mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{NotoSerifTC-Regular.otf}[Path=fonts/,BoldFont=NotoSerifTC-Regular.otf,AutoFakeBold=1.5]
+\setmonofont{JetBrains Mono NL}[Scale=1.0]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\usepackage{multicol,listings,xcolor,fancyhdr,titlesec,tikz,needspace}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\scriptsize NYCU\_AntUpTree}
+\fancyhead[R]{\scriptsize ICPC 競賽模板}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\columnsep}{7mm}\setlength{\columnseprule}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\renewcommand{\contentsname}{目錄}
+\setcounter{tocdepth}{2}
+\lstset{language=C++,basicstyle=\ttfamily\fontsize{8.2}{9.4}\selectfont,
+columns=fullflexible,keepspaces=true,showstringspaces=false,
+breaklines=true,breakatwhitespace=false,tabsize=4,
+aboveskip=3pt,belowskip=4pt,keywordstyle=\bfseries,
+commentstyle=\itshape,numbersep=3pt}
+\newcommand{\entry}[4]{
+\needspace{6\baselineskip}
+\subsection{#1}
+#2\par
+{\ttfamily\raggedright #3\par}
+\lstinputlisting[firstline=5]{data_structure/#4.hpp}
+}
+\hypersetup{pdftitle={NYCU AntUpTree ICPC Codebook},pdfauthor={NYCU AntUpTree}}
+\begin{document}
+\begin{multicols}{2}
+\tableofcontents
+\section*{使用約定}
+C++23 編譯環境，程式碼以 C++17 功能為主；struct、vector、建構函數。原點與對外陣列從 1 起，0 為虛點。區間皆左閉右閉。配對殘餘邊用 k xor 1；演算法層數與 STL 走訪仍可從 0 起。
+
+本書收錄圖論、樹、資料結構、數論、線性代數、多項式、計算幾何與動態規劃。數學模板的矩陣、因數列與多項式係數皆從 1 起；係數 a[i] 表示 $x^{i-1}$。FFT／NTT 內部 transform 為位元反轉使用 0-based 陣列。輸入陣列開 $n+1$ 格，第 0 格不用；第 $k$ 小從 1 起算。座標值可為負數。資料結構的節點 0 與前綴版本 0 分別表示空節點與空前綴。靜態樹輸入須為一棵非空樹；深鏈遞迴可能超出系統堆疊。加總、懶標與費用乘積須避免溢位。
+
+共同前置：
+\begin{lstlisting}
+#include <bits/stdc++.h>
+#include <cassert>
+using namespace std;
+using ll = long long;
+\end{lstlisting}
+\input{graph.tex}
+\input{data_structure.tex}
+\input{math.tex}
+\input{geometry.tex}
+\input{dp.tex}
+\end{multicols}
+\clearpage
+\newcommand{\gridpage}{%
+\null\begin{tikzpicture}[remember picture,overlay]
+\draw[step=1cm,gray!40,line width=0.2pt]
+([xshift=10mm,yshift=-18mm]current page.north west)
+grid ([xshift=200mm,yshift=-278mm]current page.north west);
+\end{tikzpicture}\clearpage}
+\ifnum\value{page}>26
+\errmessage{Codebook exceeds 25 pages}
+\fi
+\loop\ifnum\value{page}<26 \gridpage\repeat
+\end{document}

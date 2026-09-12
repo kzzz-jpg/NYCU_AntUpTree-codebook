@@ -1,0 +1,31 @@
+page 1: A4 / header / footer / text bounds / render PASS
+page 2: A4 / header / footer / text bounds / render PASS
+page 3: A4 / header / footer / text bounds / render PASS
+page 4: A4 / header / footer / text bounds / render PASS
+page 5: A4 / header / footer / text bounds / render PASS
+page 6: A4 / header / footer / text bounds / render PASS
+page 7: A4 / header / footer / text bounds / render PASS
+page 8: A4 / header / footer / text bounds / render PASS
+page 9: A4 / header / footer / text bounds / render PASS
+page 10: A4 / header / footer / text bounds / render PASS
+page 11: A4 / header / footer / text bounds / render PASS
+page 12: A4 / header / footer / text bounds / render PASS
+page 13: A4 / header / footer / text bounds / render PASS
+page 14: A4 / header / footer / text bounds / render PASS
+page 15: A4 / header / footer / text bounds / render PASS
+page 16: A4 / header / footer / text bounds / render PASS
+page 17: A4 / header / footer / text bounds / render PASS
+page 18: A4 / header / footer / text bounds / render PASS
+page 19: A4 / header / footer / text bounds / render PASS
+page 20: A4 / header / footer / text bounds / render PASS
+page 21: A4 / header / footer / text bounds / render PASS
+page 22: A4 / header / footer / text bounds / render PASS
+page 23: A4 / header / footer / text bounds / render PASS
+page 24: A4 / header / footer / text bounds / render PASS
+page 25: A4 / header / footer / text bounds / render PASS
+59 internal links and seven geometry bookmarks/destinations PASS
+page 23: 1 cm grid PASS
+page 24: 1 cm grid PASS
+page 25: 1 cm grid PASS
+No overfull boxes, missing characters or LaTeX warnings PASS
+PDF ALL PASS

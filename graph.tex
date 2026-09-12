@@ -1,0 +1,114 @@
+\section{連通性}
+
+\subsection{SCC 縮點}
+\texttt{SCC s(n); s.add(u,v); s.build();}。\texttt{id[u]} 為分量編號，\texttt{grp[c]} 為分量內原點，\texttt{dag[c]} 為去重縮點圖。跨分量邊滿足 $id[u]>id[v]$，編號遞減即拓撲序。Tarjan $O(n+m)$；縮點去重另需排序。可重複 build。
+
+\lstinputlisting[firstline=4]{graph/01_scc.hpp}
+
+\subsection{2SAT}
+依賴 SCC。\texttt{either(x,a,y,b)} 加入 $(x=a)\lor(y=b)$；\texttt{imply(x,a,y,b)} 加入 $(x=a)\Rightarrow(y=b)$；\texttt{force(x,a)} 固定值。\texttt{solve()} 回傳是否有解；有解才讀取 \texttt{ans[1..n]}。變數從 1 起，值為 0/1。此版本包含 SCC 縮點去重的排序成本。
+
+\lstinputlisting[firstline=4]{graph/02_sat.hpp}
+
+\subsection{eBCC：橋與邊雙連通分量}
+無向圖，可重邊、自環、不連通。\texttt{add} 回傳從 1 起的邊號；\texttt{build()} 後 \texttt{br[k]} 判斷橋，\texttt{id[u]} 為移除橋後的分量，\texttt{tr} 為橋森林。以邊號跳過父邊。時間、空間 $O(n+m)$。
+
+\lstinputlisting[firstline=4]{graph/03_ebcc.hpp}
+
+\subsection{vBCC：割點與點雙連通分量}
+無向圖，可重邊、不連通；自環忽略。\texttt{build()} 後 \texttt{cut[u]} 判斷割點；\texttt{blk[1..b]} 列出各點雙的原點。橋形成兩點分量；孤立點形成單點分量。時間、空間 $O(n+m)$。
+
+\lstinputlisting[firstline=4]{graph/04_vbcc.hpp}
+
+\subsection{圓方樹}
+先執行 \texttt{v.build()}，再以 \texttt{BlockCutTree t(n,v.blk);} 建構，鄰接表為 \texttt{t.tr}。接收 1-based 分量列表（第 0 格留空），不依賴 VBCC 類別。時間、空間 $O(n+\sum |blk[i]|)$。原點 $1\ldots n$ 為圓點，分量 $i$ 對應方點 $n+i$；每個方點與該分量全部原點相連。非連通輸入得到森林，孤立原點也會接一個單點分量方點。
+
+方點數為 \texttt{blk.size()-1}。原圖 $u,v$ 的分隔割點，是圓方樹路徑的內部圓點（排除端點）。需要 LCA 時逐棵處理，或另接虛根並先判斷原圖連通性。方點權值如何維護依題意另定。
+
+\lstinputlisting[firstline=4]{graph/04_block_cut_tree.hpp}
+
+\section{匹配與網路流}
+
+\subsection{二分圖最大權匹配}
+\texttt{Hungarian h(n,m)}：左 $n$ 點、右 $m$ 點，各從 1 起。\texttt{add(u,v,w)} 加邊；重邊取最大權，缺邊為 \texttt{-INF}。
+
+\texttt{any()} 求允許不匹配的最大權匹配，回傳總權；\texttt{mat[u]=0} 表未匹配。補 $n$ 個虛擬右點，時間 $O(n^2(m+n))$。
+
+\texttt{solve()} 求覆蓋全部左點的最大權匹配，時間 $O(n^2m)$；無解回傳 \texttt{nullopt}，有解回傳總權與 mat。允許負權；數值與勢能應遠小於 $2^{60}$。
+
+\lstinputlisting[firstline=4]{graph/05_hungarian.hpp}
+
+\subsection{Dinic}
+\texttt{add(u,v,c)} 加有向非負容量邊，回傳正向索引 $k$；\texttt{k\^{}1} 為反向邊。殘餘邊從索引 2 起。\texttt{flow(s,t,lim)} 回傳本次新增流量；$s\ne t$。\texttt{side(s)} 為殘餘圖可達點，最大流完成後為最小割源側。一般 $O(n^2m)$。總流量須小於預設 INF；限流停止不保證得到最小割。
+
+\lstinputlisting[firstline=4]{graph/06_dinic.hpp}
+
+\subsection{MCMF}
+\texttt{add(u,v,c,w)} 加容量 $c\ge0$、單位費用 $w$ 的有向邊。\texttt{flow(s,t,lim)} 回傳本次新增「流量、最小費用」，優先最大化流量直到 lim。
+
+允許負費用，但輸入殘餘圖不可有正容量負環，即使與源點不連通；偵測到會丟例外。超源 Bellman--Ford 初始化勢能，再用 Dijkstra。$A$ 次增廣時間 $O(nm+A(m+n)\log n)$。容量、距離、勢能、乘積與總費用須在 long long 安全範圍內；有限距離小於 INF。
+
+\lstinputlisting[firstline=4]{graph/07_mcmf.hpp}
+
+\subsection{最小割樹：Gomory--Hu}
+依賴 Dinic。僅適用無向非負容量圖；\texttt{add(u,v,c)} 加無向邊。\texttt{build()} 執行 $n-1$ 次最大流，\texttt{tr} 是帶權最小割樹。原圖不同兩點的最小割等於樹上路徑最小邊權。
+
+將 tr 加入倍增 LCA，可用 \texttt{query(u,v,true).mn} 在 $O(\log n)$ 查詢。原圖不連通會有 0 權邊。每次最大流須小於 Dinic 的 INF。
+
+\lstinputlisting[firstline=4]{graph/08_gomory_hu.hpp}
+
+\section{靜態樹}
+
+\subsection{重剖 LCA}
+\texttt{HLDLCA h(n)}；\texttt{h.add(u,v)} 加邊，\texttt{h.build(r)} 預處理，\texttt{h.lca(u,v)} 查詢。獨立短版，僅保留 LCA 所需資料。
+
+預處理時間、空間 $O(n)$，查詢 $O(\log n)$。根深度為 1。
+\lstinputlisting[firstline=4]{graph/09_hld_lca.hpp}
+
+\subsection{輕重鏈剖分}
+\texttt{in[u]} 為新編號，\texttt{rev[i]} 為原點；子樹閉區間為 $[in[u],out[u]]$。
+
+\texttt{path(u,v,f,edge)} 對每段閉區間呼叫 \texttt{f(l,r)}。預設點權；\texttt{edge=true} 將父邊權存於較深端點並排除 LCA。搭配線段樹通常每次路徑操作 $O(\log^2 n)$。
+
+回呼片段沒有依 $u\to v$ 排序，適用總和、極值、可交換更新。矩陣乘法、字串等方向相關操作需另維護正反序。
+
+\lstinputlisting[firstline=4]{graph/09_hld.hpp}
+
+\subsection{倍增 LCA：路徑點／邊極值}
+\texttt{w[u]} 存點權；\texttt{add(u,v,c)} 存邊權；設定完後 \texttt{build(r)}。lca、jump 用法同前。
+
+\texttt{query(u,v)} 回傳含兩端點的點權 \texttt{mn,mx}；第三參數 true 改查邊權。同點邊路徑為空，回傳 \texttt{LLONG\_MAX, LLONG\_MIN}，不可當成 0。建構 $O(n\log n)$，查詢 $O(\log n)$，只支援靜態權值。
+
+\lstinputlisting[firstline=4]{graph/10_lca.hpp}
+
+\subsection{重心剖分}
+提供重心樹與啟用點、最近啟用點距離。原樹無權。\texttt{build(r)} 後 \texttt{p[c]} 為重心樹父點；\texttt{anc[u]} 儲存重心祖先與原樹距離。
+
+\texttt{mark(u)} 啟用點（可重複）；\texttt{query(u)} 查最近距離，尚無啟用點回傳 -1。不支援取消。預處理時間、空間 $O(n\log n)$，單次 $O(\log n)$。
+
+\lstinputlisting[firstline=4]{graph/11_centroid.hpp}
+
+\subsection{長鏈剖分}
+以子樹高度選長兒子，附線性 DP：\texttt{ans[u]} 為 $u$ 子樹中點數最多的相對深度，平手取最小深度。\texttt{build(r)} 後讀 ans；時間、空間 $O(n)$。
+
+\texttt{len[u]} 為高度（葉子為 1），\texttt{son[u]} 為長兒子。DP 合併當下 \texttt{at(u,d)} 為子樹中距離 u 為 d 的點數。長兒子與父點共用陣列，祖先合併會覆寫子節點 at，事後只讀已保存的 ans，不能將 at 當所有節點的永久 DP 表。
+
+\lstinputlisting[firstline=4]{graph/12_long_chain.hpp}
+
+\section{動態森林}
+
+\subsection{LCT}
+初始化孤立點、點權 0。\texttt{link(u,v)} 接邊，成環則 false；\texttt{cut(u,v)} 刪直接邊，不存在則 false；\texttt{connected} 查連通。
+
+\texttt{set(u,w)} 改點權；\texttt{add(u,v,d)} 將整條路徑點權加 d；\texttt{query(u,v)} 回傳 \texttt{sum,mn,mx,sz}。路徑操作前須確保連通。每次攤銷 $O(\log n)$。
+
+邊權可另設邊點連成 $u-e-v$；路徑加值與極值需依題意調整原點的計數與聚合貢獻。本版維護所有節點的點權，不含子樹聚合。
+
+\lstinputlisting[firstline=4]{graph/13_lct.hpp}
+
+\subsection{ETT：Euler Tour Tree}
+隱式 Treap 維護歐拉巡迴，每個原點只有一個 self 標記貢獻權值。初始化孤立點、權值 0。\texttt{link/cut/connected} 同 LCT；只維護森林。
+
+\texttt{set(u,w)} 改單點；\texttt{add(u,d)} 對整個連通塊加 d；\texttt{sum(u),size(u)} 查連通塊總和、點數，不是路徑操作。斷邊會回收兩個有向邊節點，空間 $O(n)$。隨機優先序，每次更新期望 $O(\log n)$。\texttt{reroot} 只改巡迴起點。
+
+\lstinputlisting[firstline=4]{graph/14_ett.hpp}

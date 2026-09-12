@@ -1,0 +1,1 @@
+PASS: all 16 templates, seed=20260912

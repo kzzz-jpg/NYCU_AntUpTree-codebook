@@ -1,0 +1,16 @@
+\newcommand{\dpentry}[4]{
+\needspace{6\baselineskip}
+\subsection{#1}
+#2\par
+{\ttfamily\raggedright #3\par}
+\lstinputlisting[firstline=6]{dp/#4.hpp}
+}
+\section{動態規劃}
+\dpentry{數位 DP}{十進位非負整數計數，使用一般成員函數。內附範例計算數字和為 n 倍數的整數（含 0）；DigitDP(n) 狀態 s 表示數字和 mod n 為 s-1。換題時直接修改 go(s,v) 與 ok(s,started)，並設定狀態數與初態 st，狀態編號 [1..n]，go 回傳 0 表示禁止。前導零不呼叫 go；數字 0 最終呼叫 ok(st,false)。count(x) 計算 [0,x]，x 小於 0 回傳 0；range(l,r) 要求 $0\le l\le r\le2^{63}-1$。答案用 unsigned long long，至多 $2^{63}$。每次 count 重建記憶，dfs 為內部函數；go／ok 僅依狀態、數字與固定題目參數決定結果。位數 D 至多 19，轉移與判定 $O(1)$ 時，時間 $O(10Dn)$、空間 $O(Dn)$。數字陣列 1-based，字串走訪例外用 [0..D-1]；狀態與 started 編成 [1..2n]。}{DigitDP dp(k); // k >= 1
+\newline unsigned long long ans=dp.range(l,r);}{digit_dp}
+\begin{minipage}{\linewidth}
+\dpentry{SOS DP}{原地子集合／超集合 Zeta 轉換與 Möbius 反轉換。b 位元，$0\le b\le30$，陣列開 $2^b+1$ 格，f[mask+1] 對應集合 mask，第 0 格不用；mask 範圍 $[0,2^b-1]$，位元編號 [0..b-1]，皆為集合表示值。預設求所有子集合（含自己及空集合）的總和；sup=true 改求所有超集合（含自己）；inv=true 執行同方向反轉換，還原原陣列。b=0 有一個空集合，不需更新。T 須支援加減法，所有中間值均須可表示；模數型別自行實作正規化。時間 $O(b2^b)$、額外空間 $O(1)$，輸入空間 $O(2^b)$，大 b 受記憶體限制。}{vector<long long> f((1<<b)+1);
+\newline SOSDP::run(f,b); // subset sums
+\newline SOSDP::run(f,b,false,true); // invert
+\newline SOSDP::run(f,b,true); // superset sums}{sos_dp}
+\end{minipage}

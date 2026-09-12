@@ -1,0 +1,10 @@
+seed=817236
+MillerRabin: sieve 0..1000000, 2000 trial-division cases, pseudoprimes and uint64 edges PASS
+PollardRho: 1500 trial-division cases and hard 64-bit factorizations PASS
+Exgcd: 10000 Bezout/gcd cases, exhaustive small inverses PASS
+CRT: 3000 brute-force systems, negative residues, overflow and unchanged failure state PASS
+Matrix: 1000 repeated-multiplication oracles, mod 1/LLONG_MAX, uint64 exponent PASS
+Gauss: 4000 exact-rational rank/status comparisons and residual checks, rectangular/empty systems PASS
+NTT/FFT: 2000 quadratic convolution oracles each, length-131072 inputs, transform round-trips to 2^18 PASS
+QuotientBlocks: n=0..2000 exhaustive, 3000 paired brute-force cases, asymmetric LLONG_MAX case PASS
+ALL MATH TESTS PASSED

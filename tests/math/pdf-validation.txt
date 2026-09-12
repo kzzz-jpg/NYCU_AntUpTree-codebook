@@ -1,0 +1,27 @@
+Title:           NYCU AntUpTree ICPC Codebook
+Author:          NYCU AntUpTree
+Creator:         LaTeX with hyperref
+Producer:        xdvipdfmx (20260113)
+CreationDate:    Sat Sep 12 16:09:34 2026 CST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           25
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       334700 bytes
+Optimized:       no
+PDF version:     1.7
+
+PASS: A4 portrait, exactly 25 pages, contents first (no cover).
+PASS: NYCU_AntUpTree on all 25 pages.
+PASS: 51 linked TOC entries and named destinations; all nine math listings.
+PASS: no overfull boxes, missing glyphs or rerun warnings.
+PASS: C++23 convention and 1-based public arrays documented.
+Fonts: bundled Noto Serif TC and JetBrains Mono NL.
+Visual inspection: updated page 18 and grid page 25. Grid step=1cm in LaTeX.

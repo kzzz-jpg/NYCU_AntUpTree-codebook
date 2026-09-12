@@ -1,0 +1,6 @@
+connectivity: 1000 graphs and SAT instances passed
+MCMF: 200 capacitated cyclic graphs passed
+flows: 400 min-cut, matching and MCMF instances passed
+trees: 300 trees passed
+dynamic: 200000 operations passed
+ALL PASSED

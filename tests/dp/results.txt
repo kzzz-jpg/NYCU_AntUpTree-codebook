@@ -1,0 +1,5 @@
+seed=20260912
+plain member functions: 900 brute cases + repeat + full domain PASS
+digit: 2000 random DFA + 1000 problem cases + 64-bit boundaries PASS
+SOS: 1500 arrays x 4 direct oracles + inverse + b=18 PASS
+ALL PASS

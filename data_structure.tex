@@ -1,0 +1,23 @@
+\section{線段樹}
+\entry{雙懶標線段樹}{區間指定值、區間加、區間求和；set 覆蓋舊標記，下傳時先指定再加。建構 $O(n)$，操作 $O(\log n)$，空間 $O(n)$。}{LazySeg s(a); s.set(l,r,v); s.add(l,r,v); auto ans=s.qry(l,r);}{lazy_seg}
+\entry{動態開點線段樹}{座標域 $[lo,hi]$ 初始全零，支援區間加與求和；查詢不開點。令 $U=hi-lo+1$，操作 $O(\log U)$，空間 $O(q\log U)$。區間長度、懶標及長度乘懶標須在 64 位元有號整數範圍內。}{DynamicSeg s(-1000000000LL,1000000000LL); s.upd(l,r,v); auto ans=s.qry(l,r);}{dynamic_seg}
+\entry{可持久化線段樹}{根 0 為全零版本；單點加回傳新根，舊根不變，版本根自行保存。操作 $O(\log n)$，空間 $O(q\log n)$。}{PersistentSeg s(n); int r0=0, r1=s.upd(r0,i,v); auto ans=s.qry(r1,l,r);}{persistent_seg}
+\entry{區間第 k 小}{靜態陣列，自動離散化，查詢順序不限。$k$ 從 1 起算，回傳原值。令 $\sigma$ 為相異值數，建構與空間 $O(n\log(\sigma+1))$，查詢 $O(\log(\sigma+1))$。}{RangeKth s(a); auto ans=s.kth(l,r,k);}{range_kth}
+\entry{在線區間相異元素}{原陣列不修改；查詢可依賴前一個答案。以每個前綴的最後出現位置建立持久化版本。建構與空間 $O(n\log n)$，查詢 $O(\log n)$。}{RangeDistinct s(a); int ans=s.qry(l,r);}{range_distinct}
+\entry{李超線段樹（可插線段）}{維護 $y=kx+b$ 最小值；線段僅在閉區間 $[L,R]$ 生效。預先收集查詢座標至 $xs[1..M]$。整線 $O(\log M)$，線段 $O(\log^2 M)$，查詢 $O(\log M)$。回傳 128 位元整數，無覆蓋線回傳 inf；要求 $|k|,|b|,|x|\le10^{18}$。}{LiChao s(xs); s.add(k,b); s.segment(L,R,k,b); auto ans=s.qry(x);}{li_chao}
+\entry{時間線段樹}{邊在時間 $[l,r]$ 生效，時間與頂點皆從 1 起算；於時間 $r$ 刪除的邊，其生存區間右端是 $r-1$。回呼中以 find 查連通性、cc 讀取連通分量數。DSU 不壓縮路徑。$E$ 個生存區間共 $O(E\log(T+1)\log(n+1)+T)$，另計回呼時間。}{TimeSeg s(T); RollbackDSU d(n); s.add(l,r,u,v);\newline s.run(d, [\&](int tm, const RollbackDSU\& cur) \{ /* ... */ \});}{time_seg}
+\entry{線段樹套樹}{外層位置樹、內層值域樹，值為 $[1,m]$ 的整數編號。支援單點賦值、區間第 $k$ 小與小於 $x$ 的元素數。操作 $O(\log n\log m)$。不回收節點，空間上界 $O((n+q)\log n\log m)$；可預先離散化所有修改值。}{SegOfSeg s(a,m); s.set(i,x); int k=s.kth(l,r,rank); int c=s.less(l,r,x);}{seg_of_seg}
+
+\section{樹狀陣列與區間查詢}
+\entry{BIT 上二分搜尋}{單點加、區間和；sum(r) 為 $[1,r]$ 的和。lower\_bound(k) 找最小 $i$ 使 $[1,i]$ 的和至少為 $k$，無解回傳 $n+1$，$k\le0$ 回傳 1。搜尋時各點值須非負。操作 $O(\log n)$，空間 $O(n)$。}{BIT s(n); s.add(i,v); auto ans=s.qry(l,r); int i=s.lower\_bound(k);}{bit}
+\entry{二維 BIT}{稠密二維陣列，單點加、閉矩形 $[xl,xr]\times[yl,yr]$ 求和。操作 $O(\log n\log m)$，初始化與空間 $O(nm)$。}{BIT2D s(n,m); s.add(x,y,v); auto ans=s.qry(xl,xr,yl,yr);}{bit_2d}
+\entry{稀疏表}{靜態區間最小值，不接受空區間。建構與空間 $O(n\log n)$，查詢 $O(1)$。合併運算須有結合律與冪等性，可換成最大值或 gcd，不可直接換成求和。}{SparseTable s(a); auto ans=s.qry(l,r);}{sparse_table}
+
+\section{函數與空間資料結構}
+\entry{KTT（動態錦標賽樹）}{動態錦標賽樹：斜率 $k_i$ 固定，初值為 $b_i$；區間加上 $k_i\cdot dx+dy$，其中 $dx$ 須為非負整數。查區間最大值，回傳 128 位元整數。單次更新最壞 $O(n)$；$q$ 次更新共 $O(q\log n+E)$，$E$ 為額外展開的失效節點數。所有中間值絕對值須小於 $2^{118}$。}{KTT s(k,b); s.upd(l,r,dx,dy); auto ans=s.qry(l,r);}{ktt}
+\entry{KD 樹}{靜態二維點集 $pts[1..n]$，支援最近點距離平方、排除指定 id、閉矩形權重和。id 為互異非負整數，座標絕對值不超過 $10^{18}$；無合法最近點回傳 inf。建構期望 $O(n\log n)$，空間 $O(n)$，查詢最壞 $O(n)$。權重總和須在 64 位元有號整數範圍內。}{KDTree s(pts); auto d=s.nearest(x,y); auto ans=s.qry(xl,xr,yl,yr);}{kd_tree}
+
+\section{平衡搜尋樹}
+\entry{無旋 Treap（FHQ）}{split(p,v) 分成小於 v 與大於等於 v；第三參數 true 改為小於等於 v 與大於 v。merge(a,b) 要求 a 的值皆小於 b。有序多重集合，刪除一份指定值，不存在則不變。排名為 less(x)+1；prev、next 查嚴格前驅、後繼，不存在回傳空 optional。操作期望 $O(\log n)$、最壞 $O(n)$。刪除不回收節點。}{Treap s; s.insert(x); s.erase(x); int r=s.less(x)+1; auto v=s.kth(k);}{treap}
+\entry{Splay}{隱式鍵序列，內部兩個哨兵已封裝。insert 在第 $i$ 個元素前插入，$i=n+1$ 表示尾端；區間刪除、翻轉、加值、求和皆用 $[l,r]$。操作攤銷 $O(\log n)$，刪除不回收節點。}{Splay s(a); s.insert(i,v); s.erase(l,r); s.reverse(l,r); s.upd(l,r,v); auto x=s.qry(l,r);}{splay}
+\entry{可持久化 Treap}{可持久化序列。每次修改回傳新根，版本根自行保存；rt 僅是初始根。insert、erase、upd、reverse 第一個參數皆為根，查詢不開點。建構 $O(n)$，修改期望 $O(\log n)$ 時間及新節點，查詢期望 $O(\log n)$。}{PersistentTreap s(a); int r0=s.rt, r1=s.reverse(r0,l,r); auto ans=s.qry(r1,l,r);}{persistent_treap}

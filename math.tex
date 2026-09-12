@@ -1,0 +1,20 @@
+\newcommand{\mathentry}[4]{
+\needspace{6\baselineskip}
+\subsection{#1}
+#2\par
+{\ttfamily\raggedright #3\par}
+\lstinputlisting[firstline=6]{math/#4.hpp}
+}
+\section{數論與線性代數}
+\mathentry{Miller--Rabin 質數測試}{對所有 64 位元無號整數確定正確；0、1 非質數。以 128 位元乘法避免溢位。固定七組底數，時間 $O(\log n)$，額外空間 $O(1)$。power 要求模數大於 0。}{bool ok=MillerRabin::prime(n);}{miller_rabin}
+\mathentry{Pollard rho 質因數分解}{須先貼 MillerRabin。factor 接受 $1\le n<2^{64}$；回傳排序後質因數，保留重複次數，有效位置為 [1..k]，第 0 格不用；1 回傳僅含第 0 格的陣列。隨機化，每次找最小質因數 $p$ 的期望步數約 $O(\sqrt p)$，每步含 gcd；最壞時間無保證。divisor 僅供合數使用。}{PollardRho s; auto factors=s.factor(n);}{pollard_rho}
+\mathentry{矩陣快速冪}{方陣 a[1..n][1..n]，模數 $1\le mod\le2^{63}-1$；輸入元素須先正規化至 $[0,mod)$。指數為 64 位元無號整數，0 次冪回傳單位矩陣。時間 $O(n^3\log(e+1))$，空間 $O(n^2)$。}{Matrix a(n,mod); a.a[1][1]=v; auto b=a.power(e);}{matrix}
+\mathentry{擴展歐幾里得 Exgcd}{回傳 $g\ge0$ 及 $ax+by=g$；支援完整 signed 64-bit 輸入，g、x、y 用 signed 128-bit 儲存。$(0,0)$ 回傳 $(0,1,0)$。inverse 模數須正，無逆元回傳 nullopt；模數 1 回傳 0。時間 $O(\log(\max(|a|,|b|)+1))$。}{auto [g,x,y]=Exgcd::solve(a,b); auto inv=Exgcd::inverse(a,m);}{exgcd}
+\mathentry{廣義中國剩餘定理 CRT}{須先貼 Exgcd。逐條合併 $x\equiv a\pmod b$，$b>0$，不要求模數互質；初始 $x\equiv0\pmod1$。成功後 $0\le r<m$，m 為 lcm。回傳 OK、NO\_SOLUTION 或 OVERFLOW（lcm 超過 signed 64-bit）；失敗時狀態不變，呼叫端須處理回傳值。每條 $O(\log b)$。}{CRT s; auto status=s.add(a,b); // answer: s.r mod s.m}{crt}
+\mathentry{高斯消去（實數）}{增廣矩陣 a[1..n][1..m+1]，最後一欄為常數。部分選主元，回傳 rank、status（-1 無解、0 唯一解、1 無限多解）與一組解 x[1..m]，自由變數設 0，無解時不讀 x。時間 $O(nm\min(n,m))$，空間 $O(nm)$。eps 為絕對容忍值，預設 $10^{-9}$；病態或尺度差異大的系統須調整尺度與精度，非精確有理數／模數消去。}{auto ans=Gauss::solve(a,m);}{gauss}
+\section{多項式與數論分塊}
+\mathentry{NTT}{模數 998244353，原根 3；a[1..n] 中 a[i] 代表 $x^{i-1}$ 的係數，第 0 格不用。multiply 支援負 int 係數，輸出正規化；任一輸入無有效係數則回傳 \{0\}。有效結果長度最多 $2^{23}$；轉換長度 L 為足夠大的 2 次冪。內部 transform 因位元反轉採 0-based，輸入需已正規化。時間 $O(L\log L)$，空間 $O(L)$。}{vector<int> a(n+1), b(m+1);
+\newline auto c=NTT::multiply(a,b); // c[1..n+m-1]}{ntt}
+\mathentry{FFT}{複數 double 轉換；a[1..n] 中 a[i] 對應 $x^{i-1}$，第 0 格不用；內部 transform 因位元反轉採 0-based。multiply 對整數卷積四捨五入。無有效係數時回傳 \{0\}；有效結果長度最多 $2^{26}$（仍受記憶體限制）。令 L 為補齊長度，時間 $O(L\log L)$，空間 $O(L)$。浮點誤差依長度與係數而變，64 位元可容納結果不代表精確；大係數應拆係數或用多模 NTT。四捨五入前值須在 long long 範圍內。}{vector<long long> a(n+1), b(m+1);
+\newline auto c=FFT::multiply(a,b); // c[1..n+m-1]}{fft}
+\mathentry{數論分塊}{run(n,f) 枚舉 $[1,n]$ 中 $\lfloor n/i\rfloor$ 相同的極大閉區間，回呼 f(l,r,q)。雙參數版本枚舉 $[1,\min(n,m)]$，回呼 f(l,r,qn,qm)。n、m 為非負 signed 64-bit，0 不回呼。單參數 $O(\sqrt n)$，雙參數 $O(\sqrt n+\sqrt m)$，額外空間 $O(1)$，另計回呼成本。加總及乘積建議用 128-bit。}{\_\_int128 ans=0;\newline QuotientBlocks::run(n,[\&](auto l,auto r,auto q)\{ ans+=(\_\_int128)(r-l+1)*q; \});}{quotient_blocks}

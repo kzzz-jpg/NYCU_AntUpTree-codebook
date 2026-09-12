@@ -1,0 +1,22 @@
+\newcommand{\geoentry}[4]{
+\needspace{6\baselineskip}
+\subsection{#1}
+#2\par
+{\ttfamily\raggedright #3\par}
+\lstinputlisting[firstline=6]{geometry/#4.hpp}
+}
+\section{計算幾何}
+\geoentry{基礎計算幾何}{Geo 命名空間，P 為 long double 二維點；eps=$10^{-10}$ 為絕對容忍值，須依座標尺度調整，近退化輸入無精確保證。排序與去重採精確比較，不用 eps 排序。cross(a,b,c) 為 $(b-a)\times(c-a)$；rot 逆時針旋轉弧度。線段含端點、可退化成點；lineInter 為無限直線交點，平行／重合回傳 nullopt，兩直線端點須相異；project 要求 a 不等於 b。area2 回傳帶號兩倍面積，逆時針為正。inPoly 回傳 1 內部、0 邊界、-1 外部。多邊形 p[1..n] 按邊界順序且不重複首點。面積與包含 $O(n)$，其餘 $O(1)$。}{using namespace Geo; P a\{0,0\}, b\{1,0\};
+\newline auto q=lineInter(a,b,c,d);}{basic}
+\geoentry{三角剖分}{須先貼基礎幾何。耳切法，輸入 n 至少 3 的簡單多邊形 p[1..n]，無洞、無重複點，任三頂點不共線；可順／逆時針。輸出 t[1..n-2] 為原頂點編號，每個三角形逆時針；array 的三個欄位例外採 [0..2]。時間 $O(n^2)$、空間 $O(n)$。不合法輸入不保證結果；此為多邊形三角剖分，非點集 Delaunay。}{auto t=Triangulation::build(p);
+\newline auto [a,b,c]=t[1];}{triangulation}
+\geoentry{凸包}{須先貼基礎幾何。Andrew 單調鏈，輸入 p[1..n]；回傳 h[1..m] 逆時針凸包，不重複首點，移除重複點與邊上中間共線點。空集合回傳僅含第 0 格；全共線保留兩端點，全重複只留一點。時間 $O(n\log n)$、空間 $O(n)$。}{auto h=Hull::build(p);}{hull}
+\geoentry{動態凸包}{獨立整數版本 DynamicHull::P，座標絕對值至多 $10^9$，叉積用 128 位元。支援任意順序插入、重複點，以及含邊界的點包含查詢；空集合回傳 false。維護上下單調鏈，線段／單點亦可。add 攤銷 $O(\log n)$（單次最壞 $O(n)$），contains $O(\log n)$，空間 $O(n)$。僅支援插入，不支援刪除；n 為累計插入數。}{DynamicHull h; h.add(\{x,y\});
+\newline bool ok=h.contains(\{qx,qy\});}{dynamic_hull}
+\geoentry{旋轉卡尺}{須先貼基礎幾何。輸入凸包 h[1..m] 為逆時針、不重複首點、無中間共線點，可直接接 Hull::build。回傳最遠點對的平方距離；空集合／單點回傳 0。時間 $O(m)$、額外空間 $O(1)$。}{auto d2=Calipers::diameter2(h);}{calipers}
+\geoentry{半平面交}{須先貼基礎幾何。L(a,b) 保留有向直線 a 到 b 的左側含邊界，端點須相異。輸入 a[1..n]，第 0 格以任意合法直線佔位；solve 額外與 $[-B,B]^2$ 相交，B 須正且由呼叫端指定。回傳逆時針多邊形 p[1..m]；空集合或退化成點／線段回傳僅第 0 格。不區分原交集無界與超出裁切範圍；要保留原有界交集須確保其位於框內。方向正規化後以 eps 判平行；近乎平行或極小面積須調精度。時間 $O(n\log n)$、空間 $O(n)$；內部 deque 採 STL 的 0-based。}{using L=HalfPlane::L;
+\newline vector<L> a(1,L(\{0,0\},\{1,0\}));
+\newline a.emplace\_back(p,q);
+\newline auto poly=HalfPlane::solve(a,B);}{half_plane}
+\geoentry{旋轉掃描線}{獨立整數版本，輸入 p[1..n]，座標絕對值至多 $10^9$；點互異且任三點不共線，允許不同點對平行。ev[1..M] 儲存 $M=n(n-1)/2$ 個點對方向，角度在 $[0,\pi)$；叉積用 128 位元。同方向事件整批交換後回呼 f(l,r)，事件範圍為閉區間。此時 ord[1..n] 按法向量 $(-\sin\theta,\cos\theta)$ 投影升序；同投影按沿掃描線方向的投影降序，代表角度剛越過事件。pos 為反向排名；初始按 (y,x) 升序。可在回呼中讀 ord、pos、ev，勿修改；run 每物件僅呼叫一次。建構 $O(n^2\log n)$、掃描 $O(n^2)$ 加回呼成本，空間 $O(n^2)$。}{RotatingSweep s(p);
+\newline s.run([\&](int l,int r)\{ /* use s.ord */ \});}{rotating_sweep}
