@@ -1,0 +1,5 @@
+seed=31415926
+KMP + ZAlgo: PASS
+AC Automaton: PASS
+SuffixArray + Kasai LCP: PASS
+ALL STRING TESTS PASS

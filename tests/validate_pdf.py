@@ -32,14 +32,14 @@ for i, page in enumerate(doc):
         page.get_pixmap(matrix=fitz.Matrix(1.5, 1.5)).save(f'/tmp/ant-codebook-page-{i+1}.png')
     print(f'page {i+1}: A4 / header / footer / text bounds / render PASS')
 assert links == len(doc.get_toc()) and links > 50
-names = ['基礎計算幾何', '三角剖分', '凸包', '動態凸包', '旋轉卡尺', '半平面交', '旋轉掃描線', '數位 DP', 'SOS DP']
+names = ['基礎計算幾何', '三角剖分', '凸包', '動態凸包', '旋轉卡尺', '半平面交', '旋轉掃描線', '數位 DP', 'SOS DP', 'KMP', 'Z 演算法', 'Aho–Corasick 自動機', '後綴陣列與 LCP']
 toc = doc.get_toc()
 for name in names:
     entries = [x for x in toc if x[1].endswith(name)]
     assert entries, name
     for level, title, page_no in entries:
         assert name.replace(' ', '') in doc[page_no-1].get_text().replace(' ', ''), (name, page_no)
-print(f'{links} internal links and geometry and DP bookmarks/destinations PASS')
+print(f'{links} internal links and geometry, DP, and string bookmarks/destinations PASS')
 grid_pages = []
 for i in range(25):
     page = doc[i]

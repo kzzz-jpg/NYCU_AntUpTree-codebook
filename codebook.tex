@@ -39,7 +39,7 @@ commentstyle=\itshape,numbersep=3pt}
 \section*{使用約定}
 C++23 編譯環境，程式碼以 C++17 功能為主；struct、vector、建構函數。原點與對外陣列從 1 起，0 為虛點。區間皆左閉右閉。配對殘餘邊用 k xor 1；演算法層數與 STL 走訪仍可從 0 起。
 
-本書收錄圖論、樹、資料結構、數論、線性代數、多項式、計算幾何與動態規劃。數學模板的矩陣、因數列與多項式係數皆從 1 起；係數 a[i] 表示 $x^{i-1}$。FFT／NTT 內部 transform 為位元反轉使用 0-based 陣列。輸入陣列開 $n+1$ 格，第 0 格不用；第 $k$ 小從 1 起算。座標值可為負數。資料結構的節點 0 與前綴版本 0 分別表示空節點與空前綴。靜態樹輸入須為一棵非空樹；深鏈遞迴可能超出系統堆疊。加總、懶標與費用乘積須避免溢位。
+本書收錄圖論、樹、資料結構、數論、線性代數、多項式、計算幾何、動態規劃與字串。數學模板的矩陣、因數列與多項式係數皆從 1 起；係數 a[i] 表示 $x^{i-1}$。FFT／NTT 內部 transform 為位元反轉使用 0-based 陣列。輸入陣列開 $n+1$ 格，第 0 格不用；第 $k$ 小從 1 起算。座標值可為負數。資料結構的節點 0 與前綴版本 0 分別表示空節點與空前綴。靜態樹輸入須為一棵非空樹；深鏈遞迴可能超出系統堆疊。加總、懶標與費用乘積須避免溢位。
 
 共同前置：
 \begin{lstlisting}
@@ -53,6 +53,7 @@ using ll = long long;
 \input{math.tex}
 \input{geometry.tex}
 \input{dp.tex}
+\input{string.tex}
 \end{multicols}
 \clearpage
 \newcommand{\gridpage}{%

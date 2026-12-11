@@ -1,0 +1,16 @@
+\newcommand{\strentry}[4]{
+\subsection{#1}
+#2\par
+{\ttfamily\raggedright #3\par}
+\lstinputlisting[firstline=6]{string/#4.hpp}
+}
+\needspace{8\baselineskip}
+\section{字串}
+\strentry{KMP}{輸入為 STL string（例外 0-based 走訪 s[0..n-1]），對外陣列與位置皆 1-based（第 0 格不用）。prefix(s) 回傳 pi[1..n]，pi[i] 為前綴 s[0..i-1] 的最長真邊界長，空字串回傳 \{0\}。最小週期為 $n-pi[n]$。match(t,p) 回傳所有重疊出現的 1-based 起點 pos[1..k]，要求 $p$ 非空；無出現回傳 \{0\}。支援任意字元值。時間 $O(|t|+|p|)$，空間 $O(|p|)$（另計輸出）。}{auto pi=KMP::prefix(s);
+\newline auto pos=KMP::match(t,p); // pos[1..k]}{kmp}
+\strentry{Z 演算法}{輸入為 0-based string，對外陣列與位置皆 1-based。build(s) 回傳 z[1..n]，z[i] 為 s 與後綴 s[i-1..n-1] 的最長共同前綴長，z[1]=n，空字串回傳 \{0\}。match(t,p) 回傳 $p$ 在 $t$ 中所有 1-based 出現起點 pos[1..k]，要求 $p$ 非空；支援任意字元值。時間 $O(|t|+|p|)$，空間 $O(|p|)$（另計輸出）。}{auto z=ZAlgo::build(s);
+\newline auto pos=ZAlgo::match(t,p); // pos[1..k]}{z_algo}
+\strentry{Aho--Corasick 自動機}{多模式串比對。預設字元集為小寫英文字母（A=26, B='a'），換字元集改常數即可；所有字元須落在 $[B,B+A-1]$。根節點為 1，0 為虛點。add(s) 插入非空模式串，回傳 1-based 編號（可重複插入相同字串），對應終點存於 end[id]。全部插入後呼叫一次 build() 建立失配指標 fail、完整轉移表 go[u][c]（陣列下標 c 例外為 0-based [0..A-1]）與 BFS 拓撲序 ord[1..]（不含根）；build() 後勿再 add。count(t) 回傳各模式串在 $t$ 中出現次數 res[1..m]。令 $S$ 為總節點數，建構與空間 $O(S\cdot A)$，count 時間 $O(|t|+S)$。}{AC ac; int id=ac.add(p); ac.build();
+\newline auto cnt=ac.count(t); // cnt[id]}{ac_automaton}
+\strentry{後綴陣列與 LCP}{輸入 0-based string，以無號位元組排序，支援任意字元值。建構 sa[1..n]（字典序第 $i$ 小後綴的 1-based 起點）、名次 rk[1..n]（rk[sa[i]]=i）與 Kasai lcp[1..n]（lcp[1]=0，lcp[i] 為後綴 sa[i-1] 與 sa[i] 的最長共同前綴）；空字串各陣列為 \{0\}。搭配稀疏表對 lcp 查 $[\min(rk[i],rk[j])+1,\max(rk[i],rk[j])]$ 得任意兩後綴 $i\ne j$ 的 LCP；相異非空子字串數為 $\frac{n(n+1)}{2}-\sum_{i=2}^n lcp[i]$。時間 $O(n\log n)$，空間 $O(n)$。}{SuffixArray s(str);
+\newline // sa[1..n], rk[1..n], lcp[1..n]}{suffix_array}

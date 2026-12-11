@@ -13,10 +13,6 @@
 \entry{二維 BIT}{稠密二維陣列，單點加、閉矩形 $[xl,xr]\times[yl,yr]$ 求和。操作 $O(\log n\log m)$，初始化與空間 $O(nm)$。}{BIT2D s(n,m); s.add(x,y,v); auto ans=s.qry(xl,xr,yl,yr);}{bit_2d}
 \entry{稀疏表}{靜態區間最小值，不接受空區間。建構與空間 $O(n\log n)$，查詢 $O(1)$。合併運算須有結合律與冪等性，可換成最大值或 gcd，不可直接換成求和。}{SparseTable s(a); auto ans=s.qry(l,r);}{sparse_table}
 
-\section{函數與空間資料結構}
-\entry{KTT（動態錦標賽樹）}{動態錦標賽樹：斜率 $k_i$ 固定，初值為 $b_i$；區間加上 $k_i\cdot dx+dy$，其中 $dx$ 須為非負整數。查區間最大值，回傳 128 位元整數。單次更新最壞 $O(n)$；$q$ 次更新共 $O(q\log n+E)$，$E$ 為額外展開的失效節點數。所有中間值絕對值須小於 $2^{118}$。}{KTT s(k,b); s.upd(l,r,dx,dy); auto ans=s.qry(l,r);}{ktt}
-\entry{KD 樹}{靜態二維點集 $pts[1..n]$，支援最近點距離平方、排除指定 id、閉矩形權重和。id 為互異非負整數，座標絕對值不超過 $10^{18}$；無合法最近點回傳 inf。建構期望 $O(n\log n)$，空間 $O(n)$，查詢最壞 $O(n)$。權重總和須在 64 位元有號整數範圍內。}{KDTree s(pts); auto d=s.nearest(x,y); auto ans=s.qry(xl,xr,yl,yr);}{kd_tree}
-
 \section{平衡搜尋樹}
 \entry{無旋 Treap（FHQ）}{split(p,v) 分成小於 v 與大於等於 v；第三參數 true 改為小於等於 v 與大於 v。merge(a,b) 要求 a 的值皆小於 b。有序多重集合，刪除一份指定值，不存在則不變。排名為 less(x)+1；prev、next 查嚴格前驅、後繼，不存在回傳空 optional。操作期望 $O(\log n)$、最壞 $O(n)$。刪除不回收節點。}{Treap s; s.insert(x); s.erase(x); int r=s.less(x)+1; auto v=s.kth(k);}{treap}
 \entry{Splay}{隱式鍵序列，內部兩個哨兵已封裝。insert 在第 $i$ 個元素前插入，$i=n+1$ 表示尾端；區間刪除、翻轉、加值、求和皆用 $[l,r]$。操作攤銷 $O(\log n)$，刪除不回收節點。}{Splay s(a); s.insert(i,v); s.erase(l,r); s.reverse(l,r); s.upd(l,r,v); auto x=s.qry(l,r);}{splay}
