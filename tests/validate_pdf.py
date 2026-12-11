@@ -13,7 +13,7 @@ for i, page in enumerate(doc):
     assert abs(page.rect.height - 841.89) < .1
     text = page.get_text()
     assert 'NYCU_AntUpTree' in text, (i + 1, 'header')
-    assert str(i + 1) in page.get_text(clip=fitz.Rect(0, 795, 596, 842))
+    assert str(i + 1) in page.get_text(clip=fitz.Rect(380, 0, 596, 42)), (i + 1, 'page number top-right')
     for link in page.get_links():
         assert link['kind'] in (fitz.LINK_GOTO, fitz.LINK_NAMED)
         assert 0 <= link['page'] < 25

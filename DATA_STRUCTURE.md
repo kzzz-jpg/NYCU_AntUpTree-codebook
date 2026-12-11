@@ -207,6 +207,6 @@ xelatex -interaction=nonstopmode -halt-on-error codebook.tex
 xelatex -interaction=nonstopmode -halt-on-error codebook.tex
 ```
 
-A4、模板雙欄且中央有分隔線、無封面、左上角 NYCU_AntUpTree、頁碼與可點目錄。主檔自動補 10 mm × 10 mm 方格紙至恰好 25 頁；若內容超過 25 頁會報錯，需先調整收錄內容。後續演算法可加入章節後重新排版。
+A4、模板雙欄且中央有分隔線、無封面、左上角 NYCU_AntUpTree、右上角頁碼與可點目錄。主檔自動補 10 mm × 10 mm 方格紙至恰好 25 頁；若內容超過 25 頁會報錯，需先調整收錄內容。後續演算法可加入章節後重新排版。
 
 KTT 名稱與背景參考：[OI Wiki 原始文件](https://github.com/OI-wiki/OI-wiki/blob/master/docs/ds/kinetic-tournament-tree.md)。本版程式碼自行實作，效能說明採明確的事件計數界限。
